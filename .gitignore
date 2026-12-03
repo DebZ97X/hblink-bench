@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+bench.toml
+generated/
+
+# Local codec build products
+*.o
+*.a
+*.so
+*.dylib
+/vendor/OpenDMR/dmr_codec

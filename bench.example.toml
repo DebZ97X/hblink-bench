@@ -1,0 +1,26 @@
+[hblink]
+host = "192.0.2.10"  # Documentation address. Replace with your HBlink4 host.
+port = 1234
+peer_id = 123456789
+# Omit to prompt, or set in your private bench.toml.
+# passphrase = "your-bench-peer-passphrase"
+
+[test]
+slot = 3      # 1 = TS1, 2 = TS2, 3 or "both" = both
+duration = 90  # Test duration in seconds
+
+[voice]
+codec = "vendor/OpenDMR/dmr_codec"  # Relative to this config file.
+gain_db = -15
+
+[ts1]
+label = "GROUP1"
+caller_id = 1234567   # Example only. Use a DMR ID you control.
+talkgroup = 1111
+text = "One. Testing slot one. One."
+
+[ts2]
+label = "GROUP2"
+caller_id = 2345678   # Example only. Use a DMR ID you control.
+talkgroup = 2222
+text = "Two. Testing slot two. Two."

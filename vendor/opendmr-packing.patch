@@ -1,0 +1,59 @@
+diff --git a/encoder/mbeenc.cpp b/encoder/mbeenc.cpp
+index 55ea2ea..ae6ad8a 100755
+--- a/encoder/mbeenc.cpp
++++ b/encoder/mbeenc.cpp
+@@ -1,3 +1,4 @@
++/* Modified for HBlink4 bench sender on 2026-12-03. See ../opendmr-packing.patch from the OpenDMR root. */
+ /*
+  * MBEEncoder - DMR AMBE+2 Encoder
+  *
+@@ -607,3 +608,8 @@ void MBEEncoder::encode_dmr(const unsigned char* in, unsigned char* out)
+ 		WRITE_BIT(out, DMR_C_TABLE[i], cOrig & MASK);
+ 	}
+ }
++
++void opendmr_pack_voice_bits(uint8_t bits[49], int b[9])
++{
++    encode_49bit(bits, b);
++}
+diff --git a/opendmr.cpp b/opendmr.cpp
+index 9170efe..cfda6c5 100644
+--- a/opendmr.cpp
++++ b/opendmr.cpp
+@@ -1,3 +1,4 @@
++/* Modified for HBlink4 bench sender on 2026-12-03. See ../opendmr-packing.patch from the OpenDMR root. */
+ /*
+  * OpenDMR - Open Source DMR (AMBE+2) Vocoder Library
+  *
+@@ -261,18 +262,12 @@ void opendmr_encoder_set_gain(opendmr_encoder_t *enc, int gain_db)
+  * Input: b[9] voice parameters from MBEEncoder
+  * Output: 72-bit frame in DVSI/canonical order
+  */
+-static void encode_ambe_frame(const int b[9], uint8_t *frame72)
++void opendmr_pack_voice_bits(uint8_t bits[49], int b[9]);
++
++static void encode_ambe_frame(int b[9], uint8_t *frame72)
+ {
+-    /* Pack b[9] into 49 bits */
+-    static const int b_lengths[9] = {7, 5, 5, 9, 7, 5, 4, 4, 3};
+     uint8_t bits49[49];
+-    int pos = 0;
+-    for (int i = 0; i < 9; i++) {
+-        int val = b[i];
+-        for (int j = b_lengths[i] - 1; j >= 0; j--) {
+-            bits49[pos++] = (val >> j) & 1;
+-        }
+-    }
++    opendmr_pack_voice_bits(bits49, b);
+ 
+     /* Extract 12-bit values for FEC encoding */
+     /* C0 = bits49[0-11], C1 = bits49[12-23], C2 = bits49[24-34], C3 = bits49[35-48] */
+@@ -286,7 +281,7 @@ static void encode_ambe_frame(const int b[9], uint8_t *frame72)
+     uint32_t a = CGolay24128::encode24128(c0);
+ 
+     /* Golay encode C1, then scramble with PRNG -> B block (23 bits) */
+-    uint32_t b_codeword = CGolay24128::encode23127(c1);
++    uint32_t b_codeword = CGolay24128::encode23127(c1) >> 1;
+     uint32_t prng_mask = compute_prng_mask_23bit(c0);
+     b_codeword ^= prng_mask;
+ 
