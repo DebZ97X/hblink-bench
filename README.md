@@ -58,3 +58,11 @@ Restart the program after editing `bench.toml`. To troubleshoot speech generatio
 ## Bundled codec
 
 OpenDMR runs as a separate executable. Its source, GPLv2 license, and upstream credits are in `vendor/OpenDMR/`. The applied patch and upstream revision are recorded beside that directory.
+
+## License
+
+The bench sender (`bench.py`) is licensed under GPL-3.0-or-later. See `LICENSE`.
+
+Bundled OpenDMR and its encoder patch are distributed under OpenDMR’s GPLv2
+terms. See `vendor/OpenDMR/LICENSE` and `vendor/README.md` for the upstream
+license, revision, and patch details.

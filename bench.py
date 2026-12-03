@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Send repeatable, independently controlled DMR voice calls to HBlink4."""
 import argparse
 from dataclasses import dataclass
