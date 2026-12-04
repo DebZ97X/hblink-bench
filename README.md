@@ -1,6 +1,13 @@
 # HBlink4 bench sender
 
-Send one or two synthetic DMR group calls through a single Homebrew peer. Each slot has its own caller ID, talkgroup, text, and stream ID. The generated phrase repeats within one continuous call, so you can test late entry while switching between two active slots.
+Send one or two synthetic DMR group calls through a single Homebrew peer. Each slot has its own caller ID, talkgroup, text, and stream ID. The generated phrase repeats within one continuous call on each active slot.
+
+## What you can test
+
+- **Receiver behavior.** Check late entry, switching between active timeslots, and whether caller information and audio follow the selected slot.
+- **Peer connectivity.** Confirm that HBlink4 accepts the peer connection and receives DMR voice traffic from it.
+- **Talkgroup routing.** Verify at the receiving peer, hotspot, or radio that traffic arrives on the expected talkgroup and timeslot.
+- **Sustained traffic.** Run a longer call on one or both slots and watch for interruptions at the receiving end.
 
 ## Setup on Linux
 
