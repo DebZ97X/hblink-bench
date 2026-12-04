@@ -18,9 +18,10 @@ the test calls to the WPSD duplex hotspot, which transmits them over RF.
 Use distinct caller IDs, talkgroups, and spoken phrases on TS1 and TS2
 so you can verify which caller and audio the radio receives.
 
-To test late entry, start the calls before powering on the radio. For
-each selected channel, compare its timeslot active alone with both
-timeslots active. Keep the radio on that channel throughout each run.
+To test late entry, start the test call before the radio begins listening
+to the target channel. Switch to that channel mid-call, or power on with
+it already selected to test cold acquisition. For either test, compare the
+selected timeslot active alone with both timeslots active.
 
 ## Setup on Linux
 
