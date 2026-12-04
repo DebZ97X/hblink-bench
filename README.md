@@ -20,8 +20,9 @@ so you can verify which caller and audio the radio receives.
 
 To test late entry, start the test call before the radio begins listening
 to the target channel. Switch to that channel mid-call, or power on with
-it already selected to test cold acquisition. For either test, compare the
-selected timeslot active alone with both timeslots active.
+it already selected to test cold acquisition. Run the test twice on
+the same radio channel. First, transmit only on that channel's timeslot.
+Then repeat with both timeslots transmitting.
 
 ## Setup on Linux
 
