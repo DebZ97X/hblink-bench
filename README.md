@@ -9,6 +9,19 @@ Send one or two synthetic DMR group calls through a single Homebrew peer. Each s
 - **Talkgroup routing.** Verify at the receiving peer, hotspot, or radio that traffic arrives on the expected talkgroup and timeslot.
 - **Sustained traffic.** Run a longer call on one or both slots and watch for interruptions at the receiving end.
 
+## Example setup: Local RF bench testing
+
+Traffic path: `hblink-bench-tx → HBlink4 → WPSD duplex hotspot → radio`
+
+The bench sender connects to HBlink4 as a Homebrew peer. HBlink4 routes
+the test calls to the WPSD duplex hotspot, which transmits them over RF.
+Use distinct caller IDs, talkgroups, and spoken phrases on TS1 and TS2
+so you can verify which caller and audio the radio receives.
+
+To test late entry, start the calls before powering on the radio. For
+each selected channel, compare its timeslot active alone with both
+timeslots active. Keep the radio on that channel throughout each run.
+
 ## Setup on Linux
 
 Install Python 3.11 or later with `venv`, eSpeak NG, SoX, Make, and C/C++ compilers. On Debian:
