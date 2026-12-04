@@ -9,7 +9,7 @@ Send one or two synthetic DMR group calls through a single Homebrew peer. Each s
 - **Talkgroup routing.** Verify at the receiving peer, hotspot, or radio that traffic arrives on the expected talkgroup and timeslot.
 - **Sustained traffic.** Run a longer call on one or both slots and watch for interruptions at the receiving end.
 
-## Example setup: Local RF bench testing
+## Use case: Turn a WPSD duplex hotspot into a local DMR test transmitter
 
 Traffic path: `hblink-bench-tx → HBlink4 → WPSD duplex hotspot → radio`
 
